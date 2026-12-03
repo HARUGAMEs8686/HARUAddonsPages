@@ -1,19 +1,22 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>HARUAddons - Storage</title>
+        <title>HARU Addons - Storage</title>
         <meta name="description" content="Storageのダウンロードページ。Minecraft統合版向け、特定のアイテムを大量に収納できるストレージ追加アドオン" />
-        <meta property="og:title" content="HARUAddons | Storage" />
+        <meta property="og:title" content="HARU Addons | Storage" />
         <meta property="og:image" content="https://harugames8686.github.io/HARUAddonsPages/Storage.png" />
-        <meta property="og:url" content="https://harugames8686.github.io/HARUAddonsPages/addons/Storage.html" />
-        <meta property="og:description" content="Storageアドオンのダウンロードと導入方法。Minecraft BEでアイテムを大量に持ち運べるバックパック機能を追加" />
+        <meta property="og:url" content="https://haruaddons.f5.si/HARUAddonsPages/addons/storage.html" />
+        <meta property="og:description" content="Storageのダウンロードページ。Minecraft統合版向け、特定のアイテムを大量に収納できるストレージ追加アドオン" />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://harugames8686.github.io/HARUAddonsPages/addons/Storage.html" />
+        <link rel="canonical" href="https://haruaddons.f5.si/HARUAddonsPages/addons/storage.html" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" type="image/png" href="../icon.png" sizes="32x32" />
-        <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
 
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-WTVSFX0F18"></script>
@@ -32,7 +35,7 @@
                 --bg-light: #f8f9fa;
                 --bg-white: #ffffff;
                 --text-dark: #343a40;
-                --text-muted: #6c757d;
+                --text-muted: #333333;
                 --primary: #007bff;
                 --primary-light: #e6f2ff;
                 --accent: #28a745;
@@ -42,8 +45,8 @@
                 --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.12);
                 --font-sans-jp: 'Noto Sans JP', sans-serif;
                 --font-rounded: 'M PLUS Rounded 1c', sans-serif;
-                --code-bg: #2d2d2d;
-                --code-text: #f8f8f2;
+                --font-heading: 'Poppins', sans-serif;
+                --rounded-full: 9999px;
             }
 
             * {
@@ -60,64 +63,52 @@
                 overflow-x: hidden;
             }
 
+            /* ナビゲーション */
             nav {
                 position: fixed;
-                top: 15px;
+                top: 1rem;
                 left: 50%;
                 transform: translateX(-50%);
-                width: calc(100% - 40px);
+                width: calc(100% - 2rem);
                 max-width: 1100px;
-                background: rgba(255, 255, 255, 0.85);
+                background: rgba(255, 255, 255, 0.7);
                 backdrop-filter: blur(10px);
-                border-radius: 30px;
-                padding: 0.8rem 1.8rem;
+                border-radius: var(--rounded-full);
+                padding: 0.75rem 1.5rem;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 z-index: 1000;
                 box-shadow: var(--shadow-soft);
-                border: 1px solid rgba(0, 0, 0, 0.05);
-                transition: all 0.3s ease;
+                border: 1px solid var(--border-color);
             }
-
-            nav.scrolled {
-                top: 10px;
-                background: rgba(255, 255, 255, 0.95);
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            }
-
             .logo-container {
                 display: flex;
                 align-items: center;
-                gap: 0.8rem;
+                gap: 0.75rem;
                 text-decoration: none;
             }
-
             .logo-container img {
-                width: 35px;
-                height: 35px;
-                transition: transform 0.3s ease;
+                width: 32px;
+                height: 32px;
+                transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
             }
             .logo-container:hover img {
-                transform: rotate(15deg);
+                transform: rotate(20deg) scale(1.1);
             }
-
             .logo-container .logo {
-                font-size: 1.6rem;
+                font-size: 1.5rem;
                 font-weight: 700;
-                font-family: var(--font-rounded);
-                color: var(--primary);
-                letter-spacing: 0.5px;
+                font-family: var(--font-heading);
+                color: var(--text-dark);
             }
-
             nav ul {
                 display: flex;
                 list-style: none;
                 gap: 1rem;
             }
-
             nav ul li a {
-                color: var(--text-muted);
+                color: var(--text-dark);
                 text-decoration: none;
                 font-size: 1rem;
                 font-weight: 700;
@@ -125,14 +116,12 @@
                 border-radius: 20px;
                 transition: all 0.3s ease;
             }
-
             nav ul li a:hover,
             nav ul li a.active {
                 background: var(--primary-light);
                 color: var(--primary);
                 transform: translateY(-2px);
             }
-
             .menu-toggle {
                 display: none;
                 font-size: 1.8rem;
@@ -147,7 +136,6 @@
             .menu-toggle:hover {
                 background-color: var(--primary-light);
             }
-
             .menu-toggle span {
                 display: block;
                 width: 25px;
@@ -157,23 +145,18 @@
                 border-radius: 3px;
                 transition: all 0.3s ease;
             }
-            .menu-toggle.open span:nth-child(1) {
-                transform: translateY(8px) rotate(45deg);
-            }
-            .menu-toggle.open span:nth-child(2) {
-                opacity: 0;
-            }
-            .menu-toggle.open span:nth-child(3) {
-                transform: translateY(-8px) rotate(-45deg);
-            }
+            .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .menu-toggle.open span:nth-child(2) { opacity: 0; }
+            .menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
             .mobile-nav {
                 display: none;
                 position: fixed;
-                top: 80px;
+                top: 90px;
                 right: 20px;
                 width: 220px;
-                background: var(--bg-white);
+                background: rgba(255, 255, 255, 0.7);  
+                backdrop-filter: blur(10px);
                 border-radius: 15px;
                 padding: 1rem;
                 z-index: 999;
@@ -184,17 +167,12 @@
                 transition: all 0.3s ease;
                 list-style: none;
             }
-
             .mobile-nav.active {
                 display: block;
                 transform: translateY(0);
                 opacity: 1;
             }
-
-            .mobile-nav li {
-                margin-bottom: 0.5rem;
-            }
-
+            .mobile-nav li { margin-bottom: 0.5rem; }
             .mobile-nav li a {
                 color: var(--text-dark);
                 text-decoration: none;
@@ -205,38 +183,38 @@
                 display: block;
                 transition: all 0.3s ease;
             }
-
             .mobile-nav li a:hover {
                 background: var(--primary-light);
                 color: var(--primary);
             }
 
+            /* ヘッダー */
             .addon-header {
-                padding: 8rem 2rem 3rem;
+                padding: 7.5rem 2rem 3rem;
                 background-color: var(--bg-light);
                 text-align: center;
             }
-
             .addon-header img {
                 width: 100%;
-                max-width: 960px;
+                max-width: 900px;
                 height: auto;
+                aspect-ratio: 16 / 9;
+                object-fit: cover;
                 display: block;
                 margin: 0 auto;
                 border-radius: 16px;
                 box-shadow: var(--shadow-soft);
+                border: 1px solid var(--border-color);
             }
-
             .addon-header h1 {
                 font-size: 2.5rem;
                 font-weight: 700;
                 font-family: var(--font-rounded);
-                color: var(--primary);
-                margin: 1.5rem 0;
+                color: var(--text-dark);
+                margin: 1.8rem 0 0;
                 position: relative;
                 display: inline-block;
             }
-
             .addon-header h1::after {
                 content: '';
                 position: absolute;
@@ -249,81 +227,179 @@
                 border-radius: 2px;
             }
 
+            /* コンテンツ */
             .addon-page {
                 padding: 0 2rem 5rem;
                 background-color: var(--bg-light);
                 display: flex;
                 justify-content: center;
             }
-
             .addon-content {
-                max-width: 800px;
+                max-width: 860px;
                 width: 100%;
                 background: var(--bg-white);
-                padding: 2rem;
+                padding: 2.5rem;
                 border-radius: 16px;
                 box-shadow: var(--shadow-soft);
+                border: 1px solid var(--border-color);
             }
-
             .addon-content h2 {
-                font-size: 2rem;
+                font-size: 1.8rem;
                 font-weight: 700;
                 font-family: var(--font-rounded);
                 color: var(--text-dark);
-                margin: 1.5rem 0 1rem;
+                margin: 2.2rem 0 1rem;
+                padding-bottom: 0.4rem;
+                border-bottom: 2px solid var(--primary-light);
             }
-
+            .addon-content h2:first-of-type { margin-top: 1rem; }
             .addon-content h3 {
-                font-size: 1.5rem;
+                font-size: 1.35rem;
                 font-weight: 700;
+                font-family: var(--font-rounded);
                 color: var(--primary);
-                margin: 1rem 0 0.5rem;
+                margin: 1.6rem 0 0.6rem;
             }
-
-            /* ここを濃い色(--text-dark)に変更しました */
-            .addon-content p {
-                font-size: 1.1rem;
+            .addon-content h4 {
+                font-size: 1.15rem;
+                font-weight: 700;
                 color: var(--text-dark);
-                line-height: 1.6;
+                margin: 1.2rem 0 0.4rem;
+            }
+            .addon-content p {
+                font-size: 1.05rem;
+                color: var(--text-muted);
+                line-height: 1.7;
                 margin-bottom: 1rem;
             }
-
-            .addon-content .note {
-                background-color: var(--primary-light);
-                border-left: 5px solid var(--primary);
-                padding: 1rem;
-                border-radius: 8px;
-                margin: 1rem 0;
-                font-size: 1rem;
-                color: #004085;
+            .addon-content mark {
+                background-color: #fff3cd;
+                padding: 0.1em 0.3em;
+                border-radius: 4px;
+            }
+            
+            /* 本文中リンクのみに下線と色を適用 (ボタンには干渉させない) */
+            .addon-content p a:not([class*="btn"]),
+            .addon-content li a:not([class*="btn"]) {
+                color: var(--primary);
+                text-decoration: underline;
+            }
+            .addon-content p a:not([class*="btn"]):hover,
+            .addon-content li a:not([class*="btn"]):hover {
+                color: #0056b3;
             }
 
-            .addon-content .buttons {
+             .addon-content .buttons.back-buttons {
+                display: flex;
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+                justify-content: flex-start;
+            }
+            /* 記事内カスタムボタングループ (中央揃え) */
+            .addon-content .buttons.content-buttons {
                 display: flex;
                 gap: 1rem;
                 margin: 1.5rem 0;
                 justify-content: center;
+                flex-wrap: wrap;
             }
-
-            .addon-content .btn {
+            /* 戻るボタンスタイル (復元) */
+            .addon-content .btn-back {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.6rem 1.5rem;
+                background: var(--bg-light);
+                color: var(--text-dark) !important;
+                text-decoration: none !important;
+                border-radius: 50px;
+                font-size: 0.95rem;
+                font-weight: 700;
+                border: 1px solid var(--border-color);
+                transition: all 0.3s ease;
+            }
+            .addon-content .btn-back:hover {
+                background: var(--primary-light);
+                color: var(--primary) !important;
+                transform: translateY(-2px);
+            }
+            /* 記事内リンクボタン */
+            .addon-content .btn-custom {
                 padding: 0.8rem 2rem;
-                background: var(--accent);
-                color: var(--bg-white);
-                text-decoration: none;
+                background: var(--btn-bg, var(--accent));
+                color: #ffffff !important;
+                text-decoration: none !important;
                 border-radius: 50px;
                 font-size: 1rem;
                 font-weight: 700;
                 font-family: var(--font-sans-jp);
                 transition: all 0.3s ease;
-                box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
             }
-
-            .addon-content .btn:hover {
-                background: #218838;
+            .addon-content .btn-custom:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+                filter: brightness(0.9);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
             }
 
+             /* --- アコーディオン (過去バージョン用) --- */
+            .accordion {
+                margin: 1.5rem 0;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: var(--shadow-soft);
+            }
+            .accordion-header {
+                background: linear-gradient(135deg, #6c757d, #343a40);
+                color: #ffffff;
+                padding: 1rem 1.5rem;
+                font-size: 1.2rem;
+                font-weight: 700;
+                cursor: pointer;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                transition: background 0.3s ease;
+            }
+            .accordion-header:hover {
+                background: linear-gradient(135deg, #5a6268, #2c3e50);
+            }
+            .accordion-header::after {
+                content: '▼';
+                font-size: 0.9rem;
+                transition: transform 0.3s ease;
+            }
+            .accordion-header.active::after {
+                transform: rotate(180deg);
+            }
+            .accordion-content {
+                display: none;
+                padding: 1.5rem;
+                background: var(--bg-white);
+            }
+            .accordion-content.active {
+                display: block;
+            }
+            .version-entry {
+                margin-bottom: 1.5rem;
+            }
+            .version-entry:last-child {
+                margin-bottom: 0;
+            }
+            .version-entry h4 {
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: var(--text-dark);
+                margin-bottom: 0.8rem;
+            }
+            .version-entry .download-buttons {
+                margin: 0;
+                padding: 1rem;
+            }
+
+            /* --- ダウンロードボタン --- */
             .download-buttons {
                 margin: 1.5rem 0;
                 padding: 1.5rem;
@@ -333,13 +409,22 @@
             }
 
             .download-btn,
-            .download-btn_back {
-                display: block;
-                padding: 0.9rem 2rem;
-                text-decoration: none;
+            .download-btn_back,
+            .download-btn_out,
+            .download-btn_alpha {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 58px;
+                padding: 0.9rem 3.4rem 0.9rem 1.4rem;
+                color: #ffffff !important;
+                text-decoration: none !important;
                 border-radius: 50px;
                 font-size: 1.2rem;
                 font-weight: 700;
+                letter-spacing: -0.02em;
+                white-space: nowrap;
+                overflow: hidden;
                 transition: all 0.3s ease;
                 box-shadow: var(--shadow-soft);
                 text-align: center;
@@ -347,18 +432,15 @@
                 margin-bottom: 1rem;
             }
 
-            /* ダウンロードボタンの文字を強制的に白に指定 */
-            .addon-content .download-btn {
-                color: var(--bg-white);
+            .download-btn {
                 background: linear-gradient(135deg, #0056b3, #34649b);
             }
-
-            .addon-content .download-btn:hover {
+            .download-btn:hover {
                 transform: translateY(-3px);
                 box-shadow: var(--shadow-hover);
                 background: linear-gradient(135deg, #0056b3, #215a88);
+                color: #ffffff !important;
             }
-
             .download-btn::before {
                 content: '最新';
                 font-size: 0.8rem;
@@ -370,46 +452,95 @@
                 right: 0.5rem;
             }
 
-            /* ここも濃い色(--text-dark)に変更しました */
+            .download-btn_back {
+                background: linear-gradient(135deg, #6c757d, #343a40);
+            }
+            .download-btn_back:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-hover);
+                background: linear-gradient(135deg, #5a6268, #2c3e50);
+                color: #ffffff !important;
+            }
+            .download-btn_back::before {
+                content: '旧';
+                font-size: 0.8rem;
+                background: rgba(255, 255, 255, 0.3);
+                padding: 0.2rem 0.6rem;
+                border-radius: 10px;
+                position: absolute;
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+
+            .download-btn_out {
+                background: linear-gradient(135deg, #f1c40f, #e67e22);
+            }
+            .download-btn_out:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-hover);
+                background: linear-gradient(135deg, #d4ac0d, #cb651b);
+                color: #ffffff !important;
+            }
+            .download-btn_out::before {
+                content: 'サイト';
+                font-size: 0.8rem;
+                background: rgba(255, 255, 255, 0.3);
+                padding: 0.2rem 0.6rem;
+                border-radius: 10px;
+                position: absolute;
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+
+            .download-btn_alpha {
+                background: linear-gradient(135deg, #d44e8d, #c579bf);
+            }
+            .download-btn_alpha:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-hover);
+                background: linear-gradient(135deg, #d44e8d, #c75cbe);
+                color: #ffffff !important;
+            }
+            .download-btn_alpha::before {
+                content: 'BETA';
+                font-size: 0.8rem;
+                background: rgba(218, 63, 63, 0.3);
+                padding: 0.2rem 0.6rem;
+                border-radius: 10px;
+                position: absolute;
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+
             .version-info {
                 font-size: 0.95rem;
-                color: var(--text-dark);
+                color: var(--text-muted);
                 margin-top: 0.5rem;
                 line-height: 1.5;
             }
 
-            .addon-content ul {
+            /* 箇条書きリスト (ドットの色をCSS変数で制御) */
+            .addon-content ul.setup-list {
                 list-style-type: none;
                 padding-left: 0;
                 margin-bottom: 1.5rem;
             }
-
-            /* ここも濃い色(--text-dark)に変更しました */
             .addon-content ul.setup-list li {
                 padding-left: 1.5rem;
                 position: relative;
-                margin-bottom: 0.8rem;
-                color: var(--text-dark);
+                margin-bottom: 0.5rem;
+                font-size: 1.05rem;
+                color: var(--text-muted);
             }
             .addon-content ul.setup-list li::before {
-                content: '▪️';
+                content: '・';
                 position: absolute;
                 left: 0;
-                color: var(--accent);
+                color: var(--bullet-color, var(--primary));
                 font-weight: bold;
             }
 
-            /* 文中のリンク(aタグ)の色を青くするための指定。
-               ボタンが青くならないように修正しました。 */
-            .addon-content p a {
-                color: var(--primary);
-                text-decoration: none;
-            }
-
-            .addon-content p a:hover {
-                text-decoration: underline;
-            }
-
+            /* コマンドブロック */
             .command-block {
                 background: #e9ecef;
                 color: #495057;
@@ -422,16 +553,9 @@
                 word-break: break-all;
                 line-height: 1.5;
             }
-
-            .command-block .command-main {
-                color: #d63384;
-            }
-            .command-block .command-event {
-                color: #0d6efd;
-            }
-            .command-block .command-arg {
-                color: #198754;
-            }
+            .command-block .command-main { color: #d63384; }
+            .command-block .command-event { color: #0d6efd; }
+            .command-block .command-arg { color: #198754; }
 
             code {
                 font-family: 'Consolas', 'Monaco', monospace;
@@ -441,162 +565,322 @@
                 font-size: 90%;
             }
 
+            /* ノート */
+            .addon-content .note {
+                padding: 1.1rem 1.3rem;
+                border-radius: 10px;
+                margin: 1.2rem 0;
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            .note.note-info {
+                background-color: var(--primary-light);
+                border-left: 5px solid var(--primary);
+                color: #004085;
+            }
+            .note.note-success {
+                background-color: var(--accent-light);
+                border-left: 5px solid var(--accent);
+                color: #155724;
+            }
+            .note.note-warning {
+                background-color: #fff3cd;
+                border-left: 5px solid #ffc107;
+                color: #856404;
+            }
+
+            /* 記事内画像 (左揃え・横並び・スマホ最適化) */
+            .content-image-box {
+                margin: 1.5rem 0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                justify-content: flex-start;
+                align-items: flex-start;
+                text-align: left;
+                width: 100%;
+            }
+            .content-image-item {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                box-sizing: border-box;
+            }
+            
+            /* 列数制御 (PC・タブレット) */
+            .content-image-box.cols-1 .content-image-item {
+                width: 100%;
+                max-width: min(var(--img-max-width, 100%), 100%);
+            }
+            .content-image-box.cols-2 .content-image-item {
+                width: calc(50% - 6px);
+                max-width: calc(50% - 6px);
+            }
+            .content-image-box.cols-3 .content-image-item {
+                width: calc(33.333% - 8px);
+                max-width: calc(33.333% - 8px);
+            }
+            .content-image-box.cols-4 .content-image-item {
+                width: calc(25% - 9px);
+                max-width: calc(25% - 9px);
+            }
+
+           .content-image-item img {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                border-radius: 10px;
+                border: 1px solid var(--border-color);
+                box-shadow: var(--shadow-soft);
+                display: block;
+                object-fit: cover;
+            }
+            .content-image-item .image-caption {
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                margin-top: 0.4rem;
+                text-align: left;
+                word-break: break-word;
+            }
+
+            /* リンクカード (ブログカード風) */
+            .addon-content .link-card {
+                display: flex;
+                align-items: stretch;
+                justify-content: space-between;
+                background: #ffffff;
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                margin: 1.5rem 0;
+                text-decoration: none !important;
+                overflow: hidden;
+                box-shadow: var(--shadow-soft);
+                transition: all 0.3s ease;
+                color: inherit !important;
+            }
+            .addon-content .link-card:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-hover);
+                border-color: var(--primary);
+            }
+            .link-card-content {
+                padding: 1.2rem;
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .link-card-title {
+                font-size: 1.05rem;
+                font-weight: 700;
+                color: var(--text-dark);
+                margin-bottom: 0.4rem;
+                line-height: 1.4;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .link-card:hover .link-card-title {
+                color: var(--primary);
+            }
+            .link-card-desc {
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                line-height: 1.5;
+                margin-bottom: 0.6rem;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .link-card-domain {
+                font-size: 0.75rem;
+                color: #888888;
+                word-break: break-all;
+            }
+            .link-card-thumbnail {
+                width: 180px;
+                min-width: 180px;
+                background: #f1f3f5;
+                overflow: hidden;
+            }
+            .link-card-thumbnail img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            @media (max-width: 480px) {
+                .addon-content .link-card {
+                    flex-direction: column-reverse;
+                }
+                .link-card-thumbnail {
+                    width: 100%;
+                    min-width: 100%;
+                    height: 140px;
+                }
+                .link-card-content {
+                    padding: 1rem;
+                }
+            }
+
+            /* フッター */
             footer {
                 background-color: var(--text-dark);
                 color: var(--bg-light);
                 text-align: center;
-                padding: 2rem 1rem;
+                padding: 2.5rem 1rem;
                 margin-top: 4rem;
             }
-
             footer p {
                 font-size: 0.9rem;
                 opacity: 0.8;
                 letter-spacing: 0.5px;
             }
 
+            /* ========================================== */
+            /* レスポンシブ（スマホ・タブレット完全対応） */
+            /* ========================================== */
             @media (max-width: 992px) {
-                nav ul {
-                    gap: 0.5rem;
-                }
-                nav ul li a {
-                    padding: 0.5rem 0.8rem;
-                }
-                .addon-header h1 {
-                    font-size: 2rem;
-                }
+                nav ul { gap: 0.5rem; }
+                nav ul li a { padding: 0.5rem 0.8rem; }
+                .addon-header h1 { font-size: 2.2rem; }
             }
 
             @media (max-width: 768px) {
-                nav {
-                    padding: 0.6rem 1rem;
-                    width: calc(100% - 30px);
-                }
-                .menu-toggle {
-                    display: block;
-                }
-                nav ul {
-                    display: none;
-                }
-                .addon-header {
-                    padding: 6rem 1rem 2rem;
-                }
-                .addon-header img {
-                    max-width: 600px;
-                }
-                .addon-header h1 {
-                    font-size: 1.8rem;
-                }
-                .addon-page {
-                    padding: 0 1rem 4rem;
-                }
-                .addon-content {
-                    padding: 1.5rem;
-                }
-                .addon-content h2 {
-                    font-size: 1.8rem;
-                }
-                .addon-content h3 {
-                    font-size: 1.3rem;
-                }
-                .addon-content p {
+                nav { padding: 0.6rem 1rem; width: calc(100% - 30px); }
+                .menu-toggle { display: block; }
+                nav ul { display: none; }
+                .addon-header { padding: 6rem 1rem 2rem; }
+                .addon-header h1 { font-size: 1.8rem; }
+                .addon-page { padding: 0 1rem 4rem; }
+                .addon-content { padding: 1.5rem; }
+                .addon-content h2 { font-size: 1.5rem; }
+                .addon-content h3 { font-size: 1.25rem; }
+                .addon-content p { font-size: 0.95rem; }
+                .download-btn, .download-btn_back, .download-btn_out, .download-btn_alpha {
+                    min-height: 52px;
+                    padding: 0.8rem 2.8rem 0.8rem 1.2rem;
                     font-size: 1rem;
                 }
-                .addon-content .buttons {
-                    flex-direction: row;
-                    gap: 0.8rem;
+
+                /* タブレット: 3列・4列は2列に折り返し */
+                .content-image-box {
+                    gap: 10px;
                 }
-                .addon-content .btn {
-                    padding: 0.7rem 1.5rem;
-                    font-size: 0.9rem;
-                }
-                .download-btn,
-                .download-btn_back {
-                    padding: 0.8rem 1.5rem;
-                    font-size: 1rem;
-                }
-                .version-info {
-                    font-size: 0.9rem;
-                }
-                .addon-content ul li {
-                    font-size: 1rem;
+                .content-image-box.cols-3 .content-image-item,
+                .content-image-box.cols-4 .content-image-item {
+                    width: calc(50% - 5px);
+                    max-width: calc(50% - 5px);
                 }
             }
 
             @media (max-width: 480px) {
-                body {
-                    line-height: 1.6;
-                }
-                .logo-container .logo {
-                    font-size: 1.3rem;
-                }
-                .logo-container img {
-                    width: 30px;
-                    height: 30px;
-                }
-                .mobile-nav {
-                    width: 200px;
-                    top: 70px;
-                    right: 15px;
-                }
-                .addon-header {
-                    padding: 5rem 0.5rem 1.5rem;
-                }
-                .addon-header img {
-                    max-width: 400px;
-                }
-                .addon-header h1 {
-                    font-size: 1.6rem;
-                }
-                .addon-header h1::after {
-                    width: 50px;
-                    height: 3px;
-                    bottom: -8px;
-                }
-                .addon-page {
-                    padding: 0 0.5rem 3rem;
-                }
-                .addon-content {
-                    padding: 1rem;
-                }
-                .addon-content h2 {
-                    font-size: 1.5rem;
-                }
-                .addon-content h3 {
-                    font-size: 1.2rem;
-                }
-                .addon-content p {
-                    font-size: 0.9rem;
-                }
-                .addon-content .buttons {
-                    flex-direction: column;
-                    gap: 0.5rem;
-                }
-                .addon-content .btn {
-                    padding: 0.6rem 1rem;
-                    font-size: 0.8rem;
-                }
+                .logo-container .logo { font-size: 1.3rem; }
+                .logo-container img { width: 30px; height: 30px; }
+                .mobile-nav { width: 200px; top: 80px; right: 15px; }
+                .addon-header { padding: 5rem 0.5rem 1.5rem; }
+                .addon-header h1 { font-size: 1.5rem; }
+                .addon-page { padding: 0 0.8rem 3.5rem; }
+                .addon-content { padding: 1.3rem; }
+
                 .download-buttons {
                     padding: 0.8rem;
                 }
                 .download-btn,
-                .download-btn_back {
-                    padding: 0.7rem 1rem;
+                .download-btn_back,
+                .download-btn_out,
+                .download-btn_alpha {
+                    min-height: 48px;
+                    padding: 0.75rem 2.6rem 0.75rem 1rem;
                     font-size: 0.9rem;
                 }
                 .download-btn::before,
-                .download-btn_back::before {
+                .download-btn_back::before,
+                .download-btn_out::before,
+                .download-btn_alpha::before {
                     font-size: 0.7rem;
                     padding: 0.15rem 0.4rem;
                 }
                 .version-info {
                     font-size: 0.8rem;
                 }
-                .addon-content ul li {
-                    font-size: 0.9rem;
+
+                /* スマホ: 崩れ防止のため全ての画像列数を1列(100%幅)に統一 */
+                .content-image-box {
+                    gap: 12px;
+                }
+                .content-image-box.cols-1 .content-image-item,
+                .content-image-box.cols-2 .content-image-item,
+                .content-image-box.cols-3 .content-image-item,
+                .content-image-box.cols-4 .content-image-item {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+                /* スマホで1列表示のときは元の画像比率に戻して全体を表示 */
+                .content-image-box .content-image-item img {
+                    aspect-ratio: auto !important;
+                }
+                .content-image-item .image-caption {
+                    font-size: 0.85rem;
                 }
             }
-        </style>
+                
+            @media (max-width: 480px) {
+                .logo-container .logo { font-size: 1.3rem; }
+                .logo-container img { width: 30px; height: 30px; }
+                .mobile-nav { width: 200px; top: 80px; right: 15px; }
+                .addon-header { padding: 5rem 0.5rem 1.5rem; }
+                .addon-header h1 { font-size: 1.5rem; }
+                .addon-page { padding: 0 0.8rem 3.5rem; }
+                .addon-content { padding: 1.3rem; }
+
+                .download-buttons {
+                    padding: 0.8rem;
+                }
+                .download-btn,
+                .download-btn_back,
+                .download-btn_out,
+                .download-btn_alpha {
+                    min-height: 48px;
+                    padding: 0.75rem 2.6rem 0.75rem 1rem;
+                    font-size: 0.9rem;
+                }
+                .download-btn::before,
+                .download-btn_back::before,
+                .download-btn_out::before,
+                .download-btn_alpha::before {
+                    font-size: 0.7rem;
+                    padding: 0.15rem 0.4rem;
+                }
+                .version-info {
+                    font-size: 0.8rem;
+                }
+
+                /* 1列画像: 画面端に張り付かず、しっかり大きく見える90%幅 */
+                .content-image-box.cols-1 .content-image-item {
+                    width: 90%;
+                    max-width: 90%;
+                }
+
+                /* 2列画像: スマホで見やすいバランスで並べる */
+                .content-image-box {
+                    gap: 8px;
+                }
+                .content-image-box.cols-2 .content-image-item,
+                .content-image-box.cols-3 .content-image-item,
+                .content-image-box.cols-4 .content-image-item {
+                    width: calc(50% - 4px);
+                    max-width: calc(50% - 4px);
+                }
+                .content-image-item .image-caption {
+                    font-size: 0.8rem;
+                }
+            }
+       </style>
     </head>
     <body>
         <nav>
@@ -633,114 +917,110 @@
 
         <section class="addon-page">
             <div class="addon-content">
-                <div class="buttons">
-                    <a href="../index.html" class="btn">戻る</a>
+                <div class="buttons back-buttons">
+                    <a href="../index.html" class="btn-back">戻る</a>
                 </div>
 
+                <div class="buttons content-buttons" style="justify-content: center;">
+                    <a href="../index.html" class="btn-custom" style="--btn-bg: #28a745;">戻る</a>
+                </div>
                 <h2>概要</h2>
-                <p>
-                    特定のアイテムを大量に収納できる「ストレージ」アイテムを追加します。<br />
-                    通常のチェストとは異なり、インベントリに入れたまま持ち運ぶことができるため、バックパックのような感覚でお使いいただけます。
-                </p>
-                <p>
-                    採掘で手に入る大量の丸石や、建築に使用する資材などを、1つのアイテムとしてまとめて持ち運ぶことができるようになります。<br />
-                    また、日々の作業を補助するための「自動回収」や「自動補充」といった機能も備えております。
-                </p>
-
+                <p>特定のアイテムを大量に収納できる「<strong>ストレージ</strong>」アイテムを追加します。</p>
+                <p><strong>インベントリに入れたまま</strong>持ち運ぶことができるため、<strong>バックパック</strong>のような感覚で利用できます。</p>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 015920.png" alt="Storage" loading="lazy" /></div>
+                </div>
                 <h2>アドオンの入手</h2>
                 <p>Storageは以下のボタンからダウンロードできます。</p>
                 <div class="download-buttons">
-                    <a href="https://harugames8686.github.io/HARUAddonsPages/addonfile/Storage_v.1.2.0.mcaddon" class="download-btn">【mcaddon】Storage_v1.2.0</a>
-                    <a href="https://harugames8686.github.io/HARUAddonsPages/addonfile/Storage_v.1.2.0.zip" class="download-btn">【zip】Storage_v1.2.0</a>
+                    <a href="https://harugames8686.github.io/HARUAddonsPages/addonfile/Storage_v.1.3.0.mcaddon" class="download-btn">【mcaddon】Storage_v1.3.0</a>
+                    <a href="https://harugames8686.github.io/HARUAddonsPages/addonfile/Storage_v.1.3.0.zip" class="download-btn">【zip】Storage_v1.3.0</a>
                     <p class="version-info">・v1.2.0: アイテムカラーの追加と自動補充システムの改善</p>
                     <p class="version-info">・v1.1.1: 額縁を利用した増殖バグを対策</p>
                     <p class="version-info">・v1.1.0: 色分け機能の追加</p>
                     <p class="version-info">・v1.0.0: 初回リリース</p>
                 </div>
-
                 <h2>主な機能</h2>
                 <h3>アイテムの圧縮収納</h3>
-                <p>
-                    1つのストレージにつき、1種類のアイテムを大量に収納することができます。<br />
-                    （※システム上の数値上限まで収納可能です）
-                </p>
-
+                <p>1つのストレージにつき、1種類のアイテムを大量に収納することができます。</p>
+                <p>（※数値上限は設けておりません）</p>
                 <h3>選べる2つのモード</h3>
                 <p>ストレージの設定画面から、以下のモードを切り替えることができます。</p>
-                <ul class="setup-list">
-                    <li>
-                        <strong>回収モード</strong><br />
-                        インベントリに入ってきた対象アイテムを、自動的にストレージへ収納します。<br />
-                        （※手持ちの確認用に、最低1個はインベントリに残る仕様となっております）<br />
-                        ブランチマイニングや整地作業の際などにお役立てください。
-                    </li>
-                    <li>
-                        <strong>自動補充モード</strong><br />
-                        インベントリ内の対象アイテムが減った際、自動的にストレージから補充します。<br />
-                        常に30個程度を手持ちに維持するように調整されます。<br />
-                        建築資材や松明、食料などの管理に便利です。
-                    </li>
-                </ul>
-
+                <h4>回収モード</h4>
+                <p>インベントリに入ってきた対象アイテムを、自動的にストレージへ収納します。</p>
+                <p>（※手持ちの確認用に、最低1個はインベントリに残る仕様となっております）</p>
+                <p>→ ブランチマイニングや整地作業の際など</p>
+                <h4>自動補充モード</h4>
+                <p>インベントリ内の対象アイテムが減った際、自動的にストレージから補充します。</p>
+                <p>常に30個程度を手持ちに維持するように調整されます。</p>
+                <p>→ 建築資材や松明、食料などの管理に</p>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 020016.png" alt="Storage" loading="lazy" /></div>
+                </div>
                 <h3>簡易操作</h3>
                 <p>メニューを開かずにアイテムを取り出すショートカット機能がございます。</p>
-                <div class="note">
-                    <strong>スニーク(しゃがみ) ＋ 左クリック(攻撃)</strong><br />
-                    収納されているアイテムを「1スタック(通常64個)」取り出します。
-                </div>
-
+                <div class="note note-info"><strong>スニーク(しゃがみ) ＋ 左クリック(攻撃)</strong><br />
+                <br />
+                                    収納されているアイテムを「1スタック(通常64個)」取り出します。</div>
                 <h2>作成レシピ (クラフト方法)</h2>
                 <p>作業台にて作成可能です。</p>
-                <ul class="setup-list">
+                <ul class="setup-list" style="--bullet-color: #007bff;">
                     <li><strong>材料:</strong> チェスト × 9</li>
                     <li><strong>配置:</strong> 作業台の3×3のマス全てにチェストを配置してください</li>
                 </ul>
-
+                <div class="content-image-box cols-1" style="--img-max-width: 40%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 020023.png" alt="Storage" loading="lazy" /></div>
+                </div>
                 <h2>使い方</h2>
                 <h3>メニューの開き方</h3>
                 <p>作成したストレージを手に持ち、「使用（右クリック / 画面長押し）」するとメニューが開きます。</p>
-
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 020030.png" alt="Storage" loading="lazy" /></div>
+                </div>
                 <h3>アイテムの登録（紐付け）</h3>
-                <p>
-                    初めてアイテムを入れる際、そのストレージはそのアイテム専用として登録されます。<br />
-                    （例：丸石を入れた場合、以降は丸石専用のストレージとなります）<br />
-                    中身を全て取り出し、空にすることで登録が解除され、別のアイテムを入れることができるようになります。
-                </p>
-
-                <h3>紐づけ後のその他の操作</h3>
-                <ul class="setup-list">
-                    <li>個数選択で取り出しや入れる事も可能です。</li>
-                    <li><strong>ストレージの色を変更:</strong> 中身を維持したまま、色を自由に変えることが可能です。</li>
-                </ul>
-
+                <p><strong>初めてアイテムを入れる際</strong>、そのストレージはそのアイテム専用として登録されます。</p>
+                <p>（例：丸石を入れた場合、以降は丸石専用のストレージとなります）</p>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 020036.png" alt="Storage" loading="lazy" /></div>
+                </div>
+                <h4>紐づけ後UI</h4>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 020042.png" alt="Storage" loading="lazy" /></div>
+                </div>
+                <h3>個数選択で取り出し/入れる事も可</h3>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 020050.png" alt="Storage" loading="lazy" /></div>
+                </div>
+                <h3>ストレージの色を変更することも可能</h3>
+                <p>中身を維持したまま、色を自由に変えることが可能です</p>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 020056.png" alt="Storage" loading="lazy" /></div>
+                </div>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-04 020104.png" alt="Storage" loading="lazy" /></div>
+                </div>
                 <h2>注意事項・仕様</h2>
-                <p>本アドオンの仕様上、以下のアイテムは収納することができません。あらかじめご了承ください。</p>
-                <ul class="setup-list">
-                    <li>耐久値の減った道具や装備品</li>
+                <p>以下のアイテムは収納することができません。</p>
+                <ul class="setup-list" style="--bullet-color: #007bff;">
+                    <li><strong>耐久値の減った道具や装備品</li>
                     <li>エンチャントが付与されたアイテム</li>
                     <li>金床で名前を変更したアイテム</li>
                     <li>シュルカーボックス、バンドル</li>
-                    <li>一度に1つしか持てないアイテム（剣や防具など）</li>
+                    <li>一度に1つしか持てないアイテム（剣や防具など）</strong></li>
                 </ul>
-                <p>また、一度に取り出せるアイテム数は、ワールドの負荷軽減（ラグ対策）のため制限を設けさせていただいております。</p>
-
                 <h2>導入方法</h2>
                 <p>以下の手順でアドオンを導入してください：</p>
-                <ul class="setup-list">
+                <ul class="setup-list" style="--bullet-color: #007bff;">
                     <li>ビヘイビアーパック & リソースパックの有効化</li>
                     <li>ベータAPIの有効化</li>
                 </ul>
                 <p>※アップデートによる故障が起きにくい設計にしております。</p>
-
                 <h2>免責事項</h2>
-                <p>
-                    本アドオンの動作確認は慎重に行っておりますが、万が一、このアドオンを使用したことによって生じたいかなる損害（ワールドデータの破損、ゲームのクラッシュ、予期せぬ不具合など）についても、HARUAddons は一切の責任を負いかねます。<br />
-                    ご利用の際は、必ずご自身の責任において行ってください。<br />
-                    （念のため、大事なワールドで使用する前にはバックアップを取ることを強くおすすめします）
-                </p>
-
+                <p>本アドオンの動作確認は慎重に行っておりますが、万が一、このアドオンを使用したことによって生じたいかなる損害（ワールドデータの破損、ゲームのクラッシュ、予期せぬ不具合など）についても、HARUAddons は一切の責任を負いかねます。<br></p>
+                <p>                    ご利用の際は、必ずご自身の責任において行ってください。<br></p>
+                <p>                    （念のため、大事なワールドで使用する前にはバックアップを取ることを強くおすすめします）</p>
                 <h2>利用規約</h2>
-                <p>本アドオンをご利用いただく際の、いくつかお願いがございます。皆様に気持ちよくご利用いただくために、ご一読いただけますと幸いです。</p>
+                <p>このアドオンをご利用いただくにあたり、以下の規約にご同意ください。</p>
                 <ul class="setup-list">
                     <li><strong>二次配布は禁止:</strong> 本アドオンを、許可なく他のサイトやサービスで再配布することはご遠慮ください。</li>
                     <li><strong>配布ワールドへの導入OK:</strong> ご自身で作成されたワールドに本アドオンを組み込んで配布することは問題ありません。</li>
@@ -757,6 +1037,33 @@
         </footer>
 
         <script>
+           // アコーディオン開閉
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    header.classList.toggle('active');
+                    content.classList.toggle('active');
+                });
+            });
+           function adjustDownloadButtonFontSize() {
+                document.querySelectorAll('.download-btn, .download-btn_back, .download-btn_out, .download-btn_alpha').forEach(btn => {
+                    btn.style.fontSize = '';
+                    const style = window.getComputedStyle(btn);
+                    const paddingH = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+                    const maxContentWidth = btn.clientWidth - paddingH;
+                    let size = parseFloat(style.fontSize);
+
+                    // 13pxを下限にし、米粒サイズになるのを防ぐ
+                    while ((btn.scrollWidth - paddingH) > maxContentWidth && size > 13) {
+                        size -= 0.5;
+                        btn.style.fontSize = size + 'px';
+                    }
+                });
+            }
+            window.addEventListener('resize', adjustDownloadButtonFontSize);
+            adjustDownloadButtonFontSize();
+
+            // モバイルメニューの開閉
             const menuToggle = document.querySelector('.menu-toggle');
             const mobileNav = document.querySelector('.mobile-nav');
             menuToggle.addEventListener('click', () => {
@@ -765,6 +1072,17 @@
                 menuToggle.classList.toggle('open');
             });
 
+            // メニュー外クリックで閉じる
+            document.addEventListener('click', event => {
+                const nav = document.querySelector('nav');
+                if (!nav.contains(event.target) && !mobileNav.contains(event.target) && mobileNav.classList.contains('active')) {
+                    mobileNav.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuToggle.classList.remove('open');
+                }
+            });
+
+            // スクロール時のスタイル変化
             window.addEventListener('scroll', () => {
                 const nav = document.querySelector('nav');
                 if (window.scrollY > 30) {
@@ -772,6 +1090,19 @@
                 } else {
                     nav.classList.remove('scrolled');
                 }
+            });
+
+            // GA4 ダウンロードイベント追跡
+            document.querySelectorAll('.download-btn, .download-btn_back, .download-btn_out, .download-btn_alpha').forEach(button => {
+                button.addEventListener('click', () => {
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'download', {
+                            event_category: 'Storage_Download',
+                            event_label: button.getAttribute('href'),
+                            value: 1,
+                        });
+                    }
+                });
             });
         </script>
     </body>
