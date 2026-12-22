@@ -921,8 +921,93 @@
                     <a href="../index.html" class="btn-back">戻る</a>
                 </div>
 
-                <h2>現在準備中</h2>
-                <p>2026/12月中にリリース予定です。</p>
+                <h2>アドオンの入手</h2>
+                <p>SmartMarketは以下のボタンからダウンロードできます。</p>
+                <div class="download-buttons">
+                    <a href="https://harugames8686.github.io/HARUAddonsPages/addonfile/SmartMarket_v.1.0.2.mcaddon" class="download-btn">【mcaddon】SmartMarket_v1.0.0</a>
+                    <a href="https://harugames8686.github.io/HARUAddonsPages/addonfile/SmartMarket_v.1.0.2.zip" class="download-btn">【zip】SmartMarket_v1.0.0</a>
+                    <p class="version-info">・v1.0.2: 所持金がマイナス時に購入した際、0にリセットされてしまう不具合を修正</p>
+                    <p class="version-info">・v1.0.1: 初回リリース</p>
+                </div>
+                <h2>概要</h2>
+                <p>マイクラ統合版 (BE) 向けの 需要と供給で価格がリアルタイムに変動する市場アドオン です。</p>
+                <p>プレイヤーがアイテムを売却して市場の在庫が増えると価格が下がり、逆に購入されて在庫が減ると価格が上がるため、サバイバルや生活サーバーにリアルな経済システムを導入できます。</p>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 182944.png" alt="SmartMarket" loading="lazy" /></div>
+                </div>
+                <h2>機能</h2>
+                <h3>ジャンル別の見やすい取引UI</h3>
+                <p>ジャンルごとに整理されており、アイテムをすぐに見つけられます</p>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 182641.png" alt="SmartMarket" loading="lazy" /></div>
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 182648.png" alt="SmartMarket" loading="lazy" /></div>
+                </div>
+                <ul class="setup-list" style="--bullet-color: #007bff;">
+                    <li>デフォルトでは「<strong>鉱石</strong>」「<strong>農業</strong>」「<strong>畜産</strong>」「<strong>その他</strong>」を用意（<strong>管理者が自由に追加・変更・削除可能</strong>）</li>
+                    <li>一覧画面で「在庫数」「買取価格」「販売価格」「価格トレンド（[+] / [-] / [=]）」をひと目で確認できます</li>
+                </ul>
+                <h3>売買画面</h3>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 182950.png" alt="SmartMarket" loading="lazy" /></div>
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 182955.png" alt="SmartMarket" loading="lazy" /></div>
+                </div>
+                <h3>レート推移グラフ</h3>
+                <p>各アイテムの価格や在庫の動きをグラフと履歴ログで確認できます。</p>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 182546.png" alt="SmartMarket" loading="lazy" /></div>
+                </div>
+                <ul class="setup-list" style="--bullet-color: #007bff;">
+                    <li>表示モードを「買取価格」「販売価格」「在庫数」から切り替え可能</li>
+                    <li>表示期間を「1時間」「6時間」「24時間」「7日間」「全期間」から選択可能</li>
+                </ul>
+                <h3>充実した管理者設定</h3>
+                <div class="content-image-box cols-3" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 183120.png" alt="SmartMarket" loading="lazy" /></div>
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 182836.png" alt="SmartMarket" loading="lazy" /></div>
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 183129.png" alt="SmartMarket" loading="lazy" /></div>
+                </div>
+                <ul class="setup-list" style="--bullet-color: #007bff;">
+                    <li><strong>メンテナンスモード</strong>：稼働中 / 停止中の切り替え</li>
+                    <li><strong>システム設定</strong>：基本購入価格増し(％)、全体追加上乗せ補正(％)、価格の下がりやすさ基準在庫数、最低買取保証率(％)、レート履歴の保存日数（0で無制限）を一括設定可能</li>
+                    <li><strong>市場管理</strong>：新規市場の作成、既存市場の編集・手動在庫調整・削除、ジャンルの追加・名前変更・削除に対応</li>
+                    <li><strong>Config読み込み</strong>：config.js に定義された定番アイテムをワンクリックで一括登録できます（「既存データを残して追加」または「初期化して読み込み」を選択可能）</li>
+                </ul>
+                <h2>導入方法</h2>
+                <ul class="setup-list" style="--bullet-color: #007bff;">
+                    <li>ワールド設定で「<strong>チート</strong>」を有効にする</li>
+                    <li><strong>管理者タグを付与</strong></li>
+                </ul>
+                <div class="command-block">/tag @s add HARUPhoneOP</div>
+                <h2>使い方</h2>
+                <p>SmartMarketは、専用アイテムを使用するか、HARUPhone1のアプリ一覧から開くことができます。</p>
+                <p><strong></p>
+                <p>専用アイテムを使用して開く</strong></p>
+                <p>以下のコマンドで専用アイテムを取得し、使用（右クリック / 長押し）します。</p>
+                <div class="command-block">/give @s additem:smartmarket</div>
+                <h3>より楽しみたい方へ</h3>
+                <p>本アドオンは単体でも問題なく遊べますが、HARUPhone1アドオンと連携することをベースに設計されています。合わせて導入することで、高度な経済を作ることが出来ます。</p>
+                <a href="./haruphone1/haruphone1_introduction.html" class="link-card">
+                    <div class="link-card-content">
+                        <div class="link-card-title">HARUPhone1</div>
+                        <div class="link-card-domain">haruaddons.f5.si</div>
+                    </div>
+                    <div class="link-card-thumbnail"><img src="file:///C:/Users/harug/Desktop/%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8/HARUAddonsPages-main/haruphone1.png" alt="HARUPhone1" loading="lazy" /></div>
+                </a>
+                <h3>HARUPhone1との連携手順</h3>
+                <p>HARUPhone1を導入している場合は、以下の手順で本システムとの連携が可能です。</p>
+                <p>1.HARUPhone1を開き「<strong>OperatorController</strong>」→「<strong>HARUApps設定</strong>」へ移動</p>
+                <p>2.「<strong>UI最上部に追加</strong>」を選択することで、HARUPhone1上部に<strong>アプリケーション</strong>が追加されます。</p>
+                <p>3.アプリケーションを選択し、本アドオンが表示されていれば連携が完了です。</p>
+                <h3>各メニューの説明</h3>
+                <div class="content-image-box cols-1" style="--img-max-width: 35%;">
+                    <div class="content-image-item"><img src="https://haruaddons.f5.si/picture/スクリーンショット 2026-12-10 183259.png" alt="SmartMarket" loading="lazy" /></div>
+                </div>
+                <ul class="setup-list" style="--bullet-color: #007bff;">
+                    <li><strong>ジャンル選択</strong>・・・「鉱石」「農業」「畜産」などのジャンルから取引したいアイテムを選びます</li>
+                    <li><strong>購入する</strong>・・・市場に在庫があるアイテムをPAY（moneyスコア）で購入します</li>
+                    <li><strong>売却する</strong>・・・所持しているアイテムを市場に売却し、PAYを獲得します</li>
+                    <li><strong>レート推移グラフ</strong>・・・買取価格・販売価格・在庫数の推移をグラフと履歴で確認できます</li>
+                </ul>
                 <h2>利用規約</h2>
                 <p>このアドオンをご利用いただくにあたり、以下の規約にご同意ください。</p>
                 <ul class="setup-list">
